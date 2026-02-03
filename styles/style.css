@@ -26,19 +26,22 @@ body {
   margin: auto;
 }
 .page-project {
-  display: flex;
-  flex-wrap: wrap;
   gap: 24px;
   max-width: 1100px;
   margin: auto;
   padding: 0 20px;
 }
+
+#projectList {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 40px;
+}
+
 .page-project .card {
-  width: 18rem;
+  /* width: 18rem; */
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
   border-radius: 12px;
-  flex: 1 1 calc(33.333% - 24px);
-  max-width: calc(33.333% - 24px);
 }
 
 h1 {

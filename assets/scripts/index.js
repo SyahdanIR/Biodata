@@ -3,7 +3,34 @@ const projectData = document.getElementById("projectData");
 const projectList = document.getElementById("projectList");
 
 // buat penyimpanan sementara
-let projects = [];
+let projects = []; //taampung data user
+
+//ambil data dari local storage
+const savedProjects = localStorage.getItem("projects");
+if (savedProjects) {
+  projects = JSON.parse(savedProjects);
+
+  //agar id tetap lanjut
+  projectId = projects.length > 0 ? projects[projects.length - 1].id + 1 : 1;
+  renderProjects();
+}
+//save data ke local storage
+function submitProject() {
+  localStorage.setItem("projects", JSON.stringify(projects));
+}
+//delete project
+function deleteProject(id) {
+  const confirmDelete = confirm("Yakin mau hapus project ini?");
+  if (!confirmDelete) return;
+
+  projects = projects.filter((project) => project.id !== id);
+
+  // update localStorage
+  localStorage.setItem("projects", JSON.stringify(projects));
+
+  // render ulang
+  renderProjects();
+}
 
 //event submit form
 projectData.addEventListener("submit", function (e) {
@@ -13,37 +40,71 @@ projectData.addEventListener("submit", function (e) {
   let startDate = document.getElementById("startDate").value;
   let endDate = document.getElementById("endDate").value;
   let description = document.getElementById("description").value;
+  let technologies = [];
+  if (document.getElementById("nodejs").checked) {
+    technologies.push("Node JS");
+  }
+  if (document.getElementById("reactjs").checked) {
+    technologies.push("React JS");
+  }
+  if (document.getElementById("nextjs").checked) {
+    technologies.push("Next JS");
+  }
+  if (document.getElementById("typescript").checked) {
+    technologies.push("TypeScript");
+  }
 
-  const project = { projectName, startDate, endDate, description }
+  const project = {
+    id: Date.now(),
+    projectName,
+    startDate,
+    endDate,
+    description,
+    technologies,
+  };
 
   projects.push(project);
   console.log(projects);
 
+  //save ke local storage
+  submitProject();
+
   renderProjects();
+
+  //reset form
+  projectData.reset();
+  document.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+    cb.checked = false;
+  });
 });
 
 // render list project
-function renderProjects(){
-    projectList.innerHTML = " ";
+function renderProjects() {
+  projectList.innerHTML = "";
 
-    for (let i = 0; i < projects.length; i++){
-        projectList.innerHTML += `
-        <div class="card" w-100 mb-3">
-          <!-- <img src="https://via.placeholder.com/600x400?text=No+Image" class="card-img-top" alt="project Image" /> -->
+  for (let i = 0; i < projects.length; i++) {
+    projectList.innerHTML += `
+      <div class="col-md-4">
+        <div class="card h-100">
           <div class="card-body">
-            <h5 class="card-title"> ${projects[i].projectName} </h5>
+            <h5 class="card-title">${projects[i].projectName}</h5>
+
             <h6 class="card-subtitle mb-2 text-body-secondary">
               ${projects[i].startDate} - ${projects[i].endDate}
             </h6>
+
             <p class="card-text">
               ${projects[i].description}
             </p>
+
             <div class="d-flex gap-2">
               <a href="#" class="btn btn-primary">Edit</a>
-              <a href="#" class="btn btn-danger">Delete</a>
+              <button class="btn btn-danger" onclick="deleteProject(${projects[i].id})">Delete</button>
+              <a href="detail-project.html?id=${projects[i].id}" class="btn btn-info">More</a>
             </div>
           </div>
         </div>
-        `
-    }
+      </div>
+    `;
+  }
 }
