@@ -25,11 +25,17 @@ function deleteProject(id) {
 
   projects = projects.filter((project) => project.id !== id);
 
-  // update localStorage
+  submitProject(() => {
+    alert("Project berhasil dihapus");
+    renderProjects();
+  });
+}
+
+//callback
+function submitProject(callback) {
   localStorage.setItem("projects", JSON.stringify(projects));
 
-  // render ulang
-  renderProjects();
+  if (callback) callback();
 }
 
 //event submit form
@@ -80,31 +86,32 @@ projectData.addEventListener("submit", function (e) {
 
 // render list project
 function renderProjects() {
-  projectList.innerHTML = "";
+  projectList.innerHTML = projects
+    .map((project) => {
+      return `
+        <div class="col-md-4">
+          <div class="card h-100">
+            <div class="card-body">
+              <h5 class="card-title">${project.projectName}</h5>
 
-  for (let i = 0; i < projects.length; i++) {
-    projectList.innerHTML += `
-      <div class="col-md-4">
-        <div class="card h-100">
-          <div class="card-body">
-            <h5 class="card-title">${projects[i].projectName}</h5>
+              <h6 class="card-subtitle mb-2 text-body-secondary">
+                ${project.startDate} - ${project.endDate}
+              </h6>
 
-            <h6 class="card-subtitle mb-2 text-body-secondary">
-              ${projects[i].startDate} - ${projects[i].endDate}
-            </h6>
+              <p class="card-text">
+                ${project.description}
+              </p>
 
-            <p class="card-text">
-              ${projects[i].description}
-            </p>
-
-            <div class="d-flex gap-2">
-              <a href="#" class="btn btn-primary">Edit</a>
-              <button class="btn btn-danger" onclick="deleteProject(${projects[i].id})">Delete</button>
-              <a href="detail-project.html?id=${projects[i].id}" class="btn btn-info">More</a>
+              <div class="d-flex gap-2">
+                <a href="#" class="btn btn-primary">Edit</a>
+                <button class="btn btn-danger" onclick="deleteProject(${project.id})">Delete</button>
+                <a href="detail-project.html?id=${project.id}" class="btn btn-info">More</a>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    `;
-  }
+      `;
+    })
+    .join("");
 }
+
