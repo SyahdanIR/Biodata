@@ -11,7 +11,7 @@ const project = projects.find((p) => p.id === projectId);
 // 4. Jika project tidak ditemukan
 if (!project) {
   alert("Project tidak ditemukan");
-  window.location.href = "myProject.html";
+  window.location.href = "../assets/views/myProject.html";
 }
 
 // 5. Masukkan data ke HTML

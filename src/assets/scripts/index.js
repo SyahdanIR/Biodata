@@ -105,7 +105,7 @@ function renderProjects() {
               <div class="d-flex gap-2">
                 <a href="#" class="btn btn-primary">Edit</a>
                 <button class="btn btn-danger" onclick="deleteProject(${project.id})">Delete</button>
-                <a href="detail-project.html?id=${project.id}" class="btn btn-info">More</a>
+                <a href="../assets/views/detail-project.html?id=${project.id}" class="btn btn-info">More</a>
               </div>
             </div>
           </div>
